@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Varangian OS — operator ecosystem</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:#0d0d0f; --panel:#15151a; --line:#2a2a31;
+    --gold:#C9A84C; --text:#e7e5df; --muted:#9a978e;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--ink);color:var(--text);font-family:'Inter',sans-serif;font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 28px}
+  .mono{font-family:'JetBrains Mono',monospace}
+  .eyebrow{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+  h1,h2,h3{font-family:'Cinzel',serif;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+  /* hero */
+  header{border-bottom:1px solid var(--line);padding:84px 0 60px;background:radial-gradient(1200px 380px at 50% -120px,rgba(201,168,76,.10),transparent)}
+  header h1{font-size:clamp(40px,7vw,76px);letter-spacing:.10em;line-height:1.04}
+  header .tag{margin-top:20px;font-size:clamp(15px,2vw,19px);color:var(--muted);font-weight:300}
+  header .flow{margin-top:26px;font-size:13px;letter-spacing:.14em}
+  header .flow span{color:var(--gold)}
+  .wip{display:inline-block;margin-top:30px;border:1px solid var(--line);border-radius:2px;padding:7px 14px;font-size:11px;letter-spacing:.2em;color:var(--muted)}
+  /* sections */
+  section{padding:64px 0;border-bottom:1px solid var(--line)}
+  section > .eyebrow{margin-bottom:14px}
+  section h2{font-size:clamp(22px,3vw,30px);margin-bottom:10px}
+  .lede{color:var(--muted);max-width:70ch;margin-bottom:8px}
+  /* layer cards */
+  .layers{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:34px}
+  .card{background:var(--panel);border:1px solid var(--line);border-top:2px solid var(--gold);border-radius:3px;padding:24px}
+  .card .n{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--gold);letter-spacing:.2em}
+  .card h3{font-size:18px;margin:10px 0 10px;letter-spacing:.05em}
+  .card p{font-size:14.5px;color:var(--muted)}
+  .card .tag{display:inline-block;margin-top:14px;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--text);border:1px solid var(--line);padding:4px 9px;border-radius:2px}
+  /* diagram */
+  .diagram{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:28px;margin-top:30px;overflow:auto}
+  .mermaid{display:flex;justify-content:center}
+  /* status */
+  .status{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
+  @media(max-width:640px){.status{grid-template-columns:1fr}}
+  .status div{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:22px}
+  .status h3{font-size:13px;letter-spacing:.18em;color:var(--gold);margin-bottom:12px}
+  .status ul{list-style:none}
+  .status li{font-size:14px;color:var(--muted);padding:5px 0 5px 18px;position:relative}
+  .status li:before{content:"";position:absolute;left:0;top:11px;width:6px;height:6px;background:var(--gold);border-radius:50%}
+  footer{padding:46px 0 64px;text-align:center}
+  footer .mono{font-size:12px;letter-spacing:.22em;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Varangian · operator ecosystem</div>
+    <h1>Varangian OS</h1>
+    <div class="tag">An AI-native operating system for operators — real-estate-first, domain-agnostic.</div>
+    <div class="flow mono">INTAKE <span>→</span> MEMORY <span>→</span> ACCOUNTING <span>→</span> COCKPIT <span>→</span> CONVERSATION</div>
+    <div class="wip mono">WORK IN PROGRESS — SHARED TO SHOW INTENT, NOT A FINISHED PRODUCT</div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">The problem</div>
+    <h2>Operators run on three broken things</h2>
+    <p class="lede">Messaging chaos across a dozen channels. Bookkeeping that eats hours and still needs an accountant. Dashboards that are static islands, disconnected from the actual work. Varangian OS ties them into one living system.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">The four layers</div>
+    <h2>One spine, four organs</h2>
+    <div class="layers">
+      <div class="card">
+        <div class="n">01</div><h3>Sift — Intake</h3>
+        <p>The latent-context plane. Ingests every channel via <strong>Beeper (Matrix)</strong> — WhatsApp, iMessage, email — and extracts people, commitments, signals, relationships into a living memory. The more it ingests, the stickier it gets.</p>
+        <span class="tag">Upgrading → Beeper</span>
+      </div>
+      <div class="card">
+        <div class="n">02</div><h3>Sakellarios — Accounting</h3>
+        <p>Automated double-entry bookkeeping where LLMs query tax law and pick the account codes, run from your phone with one-tap approval. Two ledgers, one engine (Merit · Fortnox). Hard human gate on every live posting.</p>
+        <span class="tag">Pipeline verified</span>
+      </div>
+      <div class="card">
+        <div class="n">03</div><h3>Cockpit — Dashboard</h3>
+        <p>A unified operations view — properties, tenants, economy, occupancy, leads — fed live by Sift and Sakellarios. Aspan Properties runs on it as the dogfood, incl. a bank-grade credit portal.</p>
+        <span class="tag">Live</span>
+      </div>
+      <div class="card">
+        <div class="n">04</div><h3>Hermes / Par — Conversation</h3>
+        <p>The agent that ties it together and puts the whole system on your phone, through conversation — plus autonomous "dreaming": background synthesis that surfaces what matters before you ask.</p>
+        <span class="tag">Building</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">How they operate together</div>
+    <h2>The flow</h2>
+    <p class="lede">Channels flow into Sift → Sift writes structured memory to the Sekreton spine → the Cockpit and Sakellarios read from it → Par makes the whole thing answerable from your phone.</p>
+    <div class="diagram">
+      <pre class="mermaid">
+flowchart TD
+    CH["Comms channels<br/>WhatsApp · iMessage · email"] --> BP["Beeper (Matrix)<br/>unified bridge"]
+    BP --> SIFT["Sift<br/>intake · latent context"]
+    SIFT --> SPINE[("Sekreton spine<br/>Postgres + pgvector")]
+    FEEDS["Bank · Revolut<br/>Merit · Fortnox"] --> SAKL["Sakellarios<br/>accounting brain"]
+    SPINE --> COCK["Operator Cockpit<br/>dashboard"]
+    SAKL --> COCK
+    SPINE --> PAR["Hermes / Par<br/>conversational agent"]
+    SAKL --> PAR
+    COCK --> PAR
+    PAR --> PHONE["Operator's phone<br/>conversation + dreaming"]
+      </pre>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Why real-estate first</div>
+    <h2>Built for the hardest operator — runs anything</h2>
+    <p class="lede">RE operators carry every flavor of the pain at once: multiple properties, tenants, contracts, money, and relentless comms. Solve it there and the same spine runs any multi-entity operation — agencies, hospitality groups, family holdings.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Status</div>
+    <h2>Where it stands</h2>
+    <div class="status">
+      <div>
+        <h3>Live</h3>
+        <ul>
+          <li>Aspan operator cockpit</li>
+          <li>Handelsbanken credit portal</li>
+          <li>Sakellarios pipeline (verified end-to-end)</li>
+          <li>Sift intake</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Building</h3>
+        <ul>
+          <li>Sift × Beeper unified intake</li>
+          <li>Sift ↔ cockpit deeper wiring</li>
+          <li>Par "dreaming" + true persistent memory</li>
+          <li>Multi-operator tenancy</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><div class="mono">VARANGIAN · varangians.ai</div></div>
+</footer>
+
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  mermaid.initialize({
+    startOnLoad:true,
+    theme:'base',
+    themeVariables:{
+      background:'#15151a',
+      primaryColor:'#15151a', primaryBorderColor:'#C9A84C', primaryTextColor:'#e7e5df',
+      lineColor:'#C9A84C', secondaryColor:'#1d1d23', tertiaryColor:'#1d1d23',
+      fontFamily:'JetBrains Mono, monospace', fontSize:'13px'
+    }
+  });
+</script>
+</body>
+</html>
